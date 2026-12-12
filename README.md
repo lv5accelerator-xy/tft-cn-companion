@@ -1,5 +1,7 @@
 # 云顶中文助手：TFT CN Companion
 
+**简体中文** | [English](README.en.md)
+
 [![CI](https://github.com/lv5accelerator-xy/tft-cn-companion/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lv5accelerator-xy/tft-cn-companion/actions/workflows/ci.yml)
 
 美服《Teamfight Tactics / 云顶之弈》中文副屏助手。默认中文显示，同时保留 Riot NA 英文名称，面向英文客户端玩家快速查询英雄、装备、羁绊、强化、阵容、站位与运营资料。
