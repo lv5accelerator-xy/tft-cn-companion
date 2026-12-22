@@ -68,9 +68,9 @@ async function getJson(url) {
   return response.json();
 }
 
-const realm = await getJson(`${DDRAGON}/realms/na.json`);
-const version = realm.v || realm.n?.item;
-if (!version) throw new Error("NA realm did not provide a Data Dragon version");
+// Check the same pinned version that the API routes serve.
+const version = fs.readFileSync("data/data-dragon.ts", "utf8").match(/DATA_DRAGON_VERSION = "([\d.]+)"/)?.[1];
+if (!version) throw new Error("data/data-dragon.ts does not pin a Data Dragon version");
 const base = `${DDRAGON}/cdn/${version}/data`;
 const [enChampions, zhChampions, enTraits, zhTraits, enItems, zhItems, enAugments, zhAugments] = await Promise.all([
   getJson(`${base}/en_US/tft-champion.json`), getJson(`${base}/zh_CN/tft-champion.json`), getJson(`${base}/en_US/tft-trait.json`), getJson(`${base}/zh_CN/tft-trait.json`), getJson(`${base}/en_US/tft-item.json`), getJson(`${base}/zh_CN/tft-item.json`), getJson(`${base}/en_US/tft-augments.json`), getJson(`${base}/zh_CN/tft-augments.json`),

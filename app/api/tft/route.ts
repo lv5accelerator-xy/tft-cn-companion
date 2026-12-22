@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { DATA_DRAGON_VERSION } from "@/data/data-dragon";
 import {
   componentNames,
   itemLegacyAliases,
@@ -23,7 +24,6 @@ type DragonRecord = {
   effects?: DragonTraitEffect[];
 };
 type DragonPayload = { data?: Record<string, DragonRecord> };
-type RealmPayload = { v?: string; n?: Record<string, string> };
 type SpecialChampion = {
   id: string;
   nameEn: string;
@@ -35,7 +35,6 @@ type SpecialChampion = {
 
 const DDRAGON = "https://ddragon.leagueoflegends.com";
 const CDRAGON = "https://raw.communitydragon.org/latest";
-const FALLBACK_VERSION = "16.17.1";
 
 // Set 18 Rift monsters are playable units in reviewed comp sources but are not
 // consistently exposed by Riot's tft-champion Data Dragon payload. Keep the
@@ -242,8 +241,7 @@ function normalizeItems(version: string, enPayload: DragonPayload, zhPayload: Dr
 
 export async function GET() {
   try {
-    const realm = await getJson<RealmPayload>(`${DDRAGON}/realms/na.json`);
-    const version = realm.v || realm.n?.item || FALLBACK_VERSION;
+    const version = DATA_DRAGON_VERSION;
     const base = `${DDRAGON}/cdn/${version}/data`;
     const [enChampions, zhChampions, enItems, zhItems, enTraits, zhTraits, enAugments, zhAugments] = await Promise.all([
       getJson<DragonPayload>(`${base}/en_US/tft-champion.json`),
