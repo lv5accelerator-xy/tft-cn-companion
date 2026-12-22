@@ -82,6 +82,8 @@ You can switch between Chinese (中文) and English in the top-right corner. Cha
 **V1.0** · Set 18 · Enchanted Wilds · Patch 18.2
 The comp library merges 14 Tuding guide comps and 15 comps from an OP.GG 18.2 leaderboard snapshot (collected on 2026-09-17, see the [snapshot notes](docs/OPGG_SNAPSHOT.md)).
 
+> **Data may be out of date (checked 2026-12-22)**: comps and leaderboards date from September 2026. GitHub disabled the scheduled sync after 2026-11-21 because the repository had been inactive. The Riot data check in CI also fails, because Riot's current data now has fewer Set 18 champions than the check requires.
+
 Tech stack: Next.js 16 + React 19 + TypeScript; Riot Data Dragon + CommunityDragon; OpenAI image analysis; Supabase Auth + Postgres.
 
 ## Running locally
