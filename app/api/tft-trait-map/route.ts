@@ -1,12 +1,11 @@
 import { NextResponse } from "next/server";
+import { DATA_DRAGON_VERSION } from "@/data/data-dragon";
 
 type TraitEffect = { minUnits?: number | string };
 type DragonRecord = { name?: string; traits?: string[]; effects?: TraitEffect[] };
 type DragonPayload = { data?: Record<string, DragonRecord> };
-type RealmPayload = { v?: string; n?: Record<string, string> };
 
 const DDRAGON = "https://ddragon.leagueoflegends.com";
-const FALLBACK_VERSION = "16.17.1";
 
 async function getJson<T>(url: string): Promise<T> {
   const response = await fetch(url, { next: { revalidate: 21600 } });
@@ -24,8 +23,7 @@ function isSet18TraitId(id: string) {
 
 export async function GET() {
   try {
-    const realm = await getJson<RealmPayload>(`${DDRAGON}/realms/na.json`);
-    const version = realm.v || realm.n?.item || FALLBACK_VERSION;
+    const version = DATA_DRAGON_VERSION;
     const base = `${DDRAGON}/cdn/${version}/data`;
     const [champions, traitsEn, traitsZh] = await Promise.all([
       getJson<DragonPayload>(`${base}/en_US/tft-champion.json`),
