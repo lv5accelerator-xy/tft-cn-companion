@@ -82,6 +82,8 @@
 <!-- CURRENT_VERSION_START -->
 **V1.0** · Set 18 · Enchanted Wilds · Patch 18.2
 阵容库合并 14 套兔顶攻略与 15 套 OP.GG 18.2 排行榜快照（抓取于 2026-09-17，见[快照说明](docs/OPGG_SNAPSHOT.md)）。
+
+> **数据可能已过时（2026-12-22 核对）**：阵容与排行榜停在 2026 年 9 月；定时同步在 2026-11-21 后因仓库长期无提交被 GitHub 停用。CI 的 Riot 数据校验也未通过，因为 Riot 当前数据里的 Set 18 英雄数量已低于校验下限。
 <!-- CURRENT_VERSION_END -->
 
 技术栈：Next.js 16 + React 19 + TypeScript；Riot Data Dragon + CommunityDragon；OpenAI 图片分析；Supabase Auth + Postgres。
